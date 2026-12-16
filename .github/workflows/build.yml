@@ -32,9 +32,9 @@ jobs:
       - name: Checkout Markdown repository
         uses: actions/checkout@v4
         with:
-          repository: OWNER/MARKDOWN_REPO
+          repository: A nt victor/novus.yang
           ref: ${{ github.event.client_payload.sha || 'main' }}
-          path: blogs/技术
+          path: /
           token: ${{ secrets.MARKDOWN_READ_TOKEN || github.token }}
 
       # 3. 安装 Go
