@@ -34,7 +34,7 @@ jobs:
         with:
           repository: A nt victor/novus.yang
           ref: ${{ github.event.client_payload.sha || 'main' }}
-          path: /
+          path: content
           token: ${{ secrets.MARKDOWN_READ_TOKEN || github.token }}
 
       # 3. 安装 Go
