@@ -1,7 +1,8 @@
 baseURL = "https://antvictor.github.io/"
 languageCode = "zh-cn"
-title = "杨某超纲了博客"
+#title = "杨某超纲了博客"
 #theme = "hugo-theme-stack"
+enableGitInfo = true
 
 defaultContentLanguage = "zh-cn"
 
@@ -27,5 +28,9 @@ category = "categories"
 [permalinks.page]
 posts = "/blog/:slug/"
 
-
+[frontmatter]
+date = ["date", ":filename"]
+lastmod = [":git", "lastmod", "date"]
+[params]
+date_format = "2006-01-02"
 
