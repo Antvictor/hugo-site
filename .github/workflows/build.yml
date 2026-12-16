@@ -27,6 +27,8 @@ jobs:
       # 1. Checkout Hugo 仓库
       - name: Checkout Hugo repository
         uses: actions/checkout@v4
+        with:
+          path: hugo-site
 
       # 2. Checkout Markdown 仓库
       - name: Checkout Markdown repository
@@ -34,7 +36,7 @@ jobs:
         with:
           repository: Antvictor/novus.yang
           ref: ${{ github.event.client_payload.sha || 'main' }}
-          path: .
+          path: blogs
           token: ${{ secrets.MARKDOWN_READ_TOKEN || github.token }}
 
       # 3. 安装 Go
