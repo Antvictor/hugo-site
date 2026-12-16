@@ -32,7 +32,7 @@ jobs:
       - name: Checkout Markdown repository
         uses: actions/checkout@v4
         with:
-          repository: A nt victor/novus.yang
+          repository: Antvictor/novus.yang
           ref: ${{ github.event.client_payload.sha || 'main' }}
           path: content
           token: ${{ secrets.MARKDOWN_READ_TOKEN || github.token }}
