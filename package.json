@@ -1,0 +1,7 @@
+{
+	"devDependencies": {
+		"@waline/client": "^3.17.0",
+		"sass": "^1.109.0",
+		"wrangler": "^4.173.1"
+	}
+}

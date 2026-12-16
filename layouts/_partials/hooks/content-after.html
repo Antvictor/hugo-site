@@ -1,0 +1,26 @@
+{{- if and site.Params.comments.enabled (ne .Params.comments false) -}}
+
+<section class="mt5">
+
+  <div class="mb3">
+    阅读量：
+    <span
+      class="waline-pageview-count"
+      data-path="{{ .RelPermalink }}"
+    >统计中...</span>
+  </div>
+
+  <h2 class="f3 mb3">评论</h2>
+
+  <div
+    id="waline"
+    data-server-url="{{ site.Params.comments.server_url }}"
+    data-path="{{ .RelPermalink }}"
+    data-lang="{{ site.Params.comments.lang | default "zh-CN" }}"
+  ></div>
+
+</section>
+
+{{- end -}}
+
+

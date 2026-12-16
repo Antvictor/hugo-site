@@ -1,0 +1,18 @@
+
+{{- if and .IsPage site.Params.comments.enabled (ne .Params.comments false) -}}
+  {{- $js := resources.Get "js/waline.js" | js.Build (dict
+    "targetPath" "js/waline.js"
+    "minify" hugo.IsProduction
+  ) -}}
+
+  {{- $css := resources.Get "css/waline.css" | css.Build (dict
+    "targetPath" "css/waline.css"
+    "minify" hugo.IsProduction
+  ) -}}
+
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  <script defer src="{{ $js.RelPermalink }}"></script>
+{{- end -}}
+
+
+

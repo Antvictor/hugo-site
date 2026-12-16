@@ -1,0 +1,86 @@
+
+name: Build and Deploy Blog
+
+on:
+  push:
+    branches:
+      - main
+
+  repository_dispatch:
+    types:
+      - markdown_updated
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blog-production
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Checkout Hugo 仓库
+      - name: Checkout Hugo repository
+        uses: actions/checkout@v4
+
+      # 2. Checkout Markdown 仓库
+      - name: Checkout Markdown repository
+        uses: actions/checkout@v4
+        with:
+          repository: OWNER/MARKDOWN_REPO
+          ref: ${{ github.event.client_payload.sha || 'main' }}
+          path: blogs/技术
+          token: ${{ secrets.MARKDOWN_READ_TOKEN || github.token }}
+
+      # 3. 安装 Go
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.25.x'
+          cache-dependency-path: go.sum
+
+      # 4. 安装 Hugo
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: '0.172.3'
+          extended: false
+
+      # 5. 安装 pnpm
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      # 6. 安装 Node.js
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      # 7. 下载 Hugo Modules
+      - name: Download Hugo modules
+        run: hugo mod download
+
+      # 8. 安装前端依赖
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # 9. 构建 Hugo 网站
+      - name: Build website
+        run: hugo --environment production --minify
+
+      # 10. 部署到 Cloudflare Pages
+      - name: Publish to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx wrangler@3 pages deploy public --project-name=blogs-novus-yang --branch=main
+

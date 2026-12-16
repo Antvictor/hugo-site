@@ -1,0 +1,31 @@
+baseURL = "https://antvictor.github.io/"
+languageCode = "zh-cn"
+title = "杨某超纲了博客"
+#theme = "hugo-theme-stack"
+
+defaultContentLanguage = "zh-cn"
+
+hasCJKLanguage = true
+
+# 内容目录，后面会配置为外部 Markdown 目录
+contentDir = "../blogs"
+
+# 静态文件输出目录
+publishDir = "public"
+
+# 自动为一级 Section 生成导航菜单
+sectionPagesMenu = "main"
+
+[pagination]
+pagerSize = 10
+
+[taxonomies]
+tag = "tags"
+category = "categories"
+
+[permalinks]
+[permalinks.page]
+posts = "/blog/:slug/"
+
+
+

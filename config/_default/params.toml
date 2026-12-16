@@ -1,0 +1,31 @@
+mainSections = ["技术", "思维", "商业", "生活"]
+
+featuredImageField = "image"
+rssFullContent = true
+
+[footer]
+since = 2026
+customText = "持续学习，独立思考，创造价值。"
+
+[dateFormat]
+published = "2006-01-02"
+lastUpdated = "2006-01-02 15:04"
+
+[sidebar]
+emoji = "🌱"
+subtitle = "不满足于知道答案，更希望理解答案背后的原理。"
+avatar = ""
+
+[colorScheme]
+toggle = true
+default = "auto"
+
+[imageProcessing]
+cover.enabled = true
+content.enabled = true
+
+[comments]
+enabled = true
+server_url = "https://contents.codejourney.top/"
+lang = "zh-CN"
+
