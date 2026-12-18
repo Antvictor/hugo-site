@@ -1,8 +1,14 @@
 [zh-cn]
-languageName = "简体中文"
-languagedirection = "ltr"
-title = "杨某超纲了"
+locale = "zh-Hans-CN"
+label = "简体中文"
 weight = 1
+title = "杨某超纲了"
+
+[en]
+locale = "en-US"
+label = "English"
+weight = 2
+title = "Novus Yang"
 
 
 
